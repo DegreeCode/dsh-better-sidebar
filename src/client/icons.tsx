@@ -14,7 +14,18 @@ export const IconPanelBottomOutline16 = ({ size = 16, className }: IconProps) =>
   </span>
 )
 
-
+/**
+ * Settings-navigation glyph for the "Side card" section. The shell asks for a
+ * square edge and tints the SVG with `currentColor`, so this stays a plain
+ * two-tone outline mark: the side panel plus the two rails it docks against.
+ */
+export const IconSideCardNav = ({ size = 16, className }: IconProps) => (
+  <svg width={size} height={size} className={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M2 7v10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M6 5v14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    <rect x="10" y="3" width="12" height="18" rx="2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+)
 
 /** Upload glyph in the app's outline style: an arrow rising into a tray
  *  (the file-manager "upload into the workspace" action). */
@@ -43,7 +54,6 @@ export const IconHtmlOutline16 = ({ size = 16, className }: IconProps) => (
     <path d="M5.6 13.2 4.2 10l1.4-3.2M7.4 6.8 8.8 10l-1.4 3.2" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 )
-
 
 /** History glyph (thread switcher): a clock with a counterclockwise arrow,
  *  in the app's outline style — the "past conversations" mark. */
