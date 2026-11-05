@@ -7,7 +7,7 @@
   <a href="https://github.com/DegreeCode/dsh-better-sidebar/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/DegreeCode/dsh-better-sidebar/actions/workflows/ci.yml/badge.svg" /></a>
   <a href="https://github.com/omdsh-dev/DSH-better-sidebar/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/omdsh-dev/DSH-better-sidebar" /></a>
   <a href="https://opensource.org/licenses/MIT"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg" /></a>
-  <a href="https://www.npmjs.com/package/@deepseek-ai/dsh?activeTab=versions"><img alt="Supported DSH versions: 0.2.1-rc.1+" src="https://img.shields.io/badge/DSH-0.2.1--rc.1%2B-4d6bfe" /></a>
+  <a href="https://www.npmjs.com/package/@deepseek-ai/dsh?activeTab=versions"><img alt="Supported DSH versions: 0.2.2-rc.1+" src="https://img.shields.io/badge/DSH-0.2.2--rc.1%2B-4d6bfe" /></a>
 </div>
 
 <div align="center">
@@ -40,22 +40,27 @@ Git 패널 상단에서 **Git Graph**로 전환하면 로컬 브랜치, 원격 �
 
 ## 🚀 설치
 
+현재 소스에는 업스트림 **v0.30.1**이 반영되어 있으며 **DSH 0.2.2-rc.1 이상**이 필요합니다. 이 포크를 로컬에서 빌드한 뒤 설치하세요.
+
 ```sh
-dsh plugin --profile web add https://github.com/DegreeCode/dsh-better-sidebar/releases/download/v0.28.2/dsh-better-sidebar-0.28.2.tgz
+git switch dev
+pnpm install --frozen-lockfile
+pnpm build
+pnpm pack
+dsh plugin --profile web add ./dsh-better-sidebar-0.30.1.tgz
 ```
 
-그다음 **브라우저를 강력 새로 고침**하세요(Cmd/Ctrl+Shift+R). DSH **0.2.1-rc.1+**가 필요합니다.
+설치 후 브라우저를 **강력 새로 고침**(Cmd/Ctrl+Shift+R)하세요. `web`은 사용하는 프로필 이름으로 바꾸세요. 생성된 패키지에는 빌드된 `lib/`가 포함되므로 Git 직접 설치 시 발생하는 `ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED`를 피할 수 있습니다.
 
-릴리스 tarball에는 빌드된 `lib/`가 포함되어 있어 Git 주소로 직접 설치할 때 발생하는 `ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED`를 피할 수 있습니다. `web`은 사용하는 프로필 이름으로 바꾸세요.
-
-> **호환성 경고 — 호스트 버전에 맞는 플러그인을 설치하세요.** 이 포크 v0.28.2는 DSH **0.2.1-rc.1+**가 필요합니다. DSH **0.2.0-rc.2**에서는 업스트림 `dsh-better-sidebar@0.26.1`, DSH **0.2.1-alpha.5**에서는 업스트림 `dsh-better-sidebar@0.28.0-alpha.0`으로 고정하세요. 이 이전 npm 버전에는 포크의 수정 사항이 포함되지 않습니다. 마켓 설치기는 호스트 버전과 무관하게 플러그인의 `latest`를 고르므로, 이전 호스트는 먼저 업그레이드하거나 플러그인 버전을 명시해야 합니다. 두 패키지의 `latest` 태그는 서로 독립적입니다.
+> **플러그인과 DSH의 지원 버전을 맞춰야 합니다.** DSH **0.2.1** 사용자는 [기존 포크 v0.28.2 릴리스](https://github.com/DegreeCode/dsh-better-sidebar/releases/tag/v0.28.2)를 유지하세요. 이 포크의 v0.30.1 릴리스 파일은 아직 발행하지 않았으므로 DSH **0.2.2**에서는 위의 로컬 빌드로 설치하세요. npm 패키지는 업스트림이 배포하며 이 포크의 한국어 보완을 포함하지 않습니다.
 
 <details>
 <summary><b>DSH 버전에 맞는 플러그인 버전 고르기</b></summary>
 
 | 사용 중인 DSH 버전 | 설치 명령 |
 | --- | --- |
-| **0.2.1-rc.1+** | `dsh plugin --profile web add https://github.com/DegreeCode/dsh-better-sidebar/releases/download/v0.28.2/dsh-better-sidebar-0.28.2.tgz` |
+| **0.2.2-rc.1+** | `dsh plugin --profile web add ./dsh-better-sidebar-0.30.1.tgz` (위에서 빌드한 파일) |
+| **0.2.1-rc.1 ~ 0.2.1-rc.5** | `dsh plugin --profile web add https://github.com/DegreeCode/dsh-better-sidebar/releases/download/v0.28.2/dsh-better-sidebar-0.28.2.tgz` |
 | **0.2.1-alpha.5** | `dsh plugin --profile web add dsh-better-sidebar@0.28.0-alpha.0` |
 | **0.2.0-rc.2** | `dsh plugin --profile web add dsh-better-sidebar@0.26.1` |
 | **0.2.0-rc.1** | `dsh plugin --profile web add dsh-better-sidebar@0.24.1` |
@@ -70,7 +75,7 @@ dsh plugin --profile web add https://github.com/DegreeCode/dsh-better-sidebar/re
 <details>
 <summary><b>다른 설치 방법</b></summary>
 
-**DSH에게 설치 맡기기** — 아무 DSH 세션에 이 프롬프트를 붙여 넣으세요:
+**DSH 0.2.1에 기존 포크 릴리스 설치하기** — DSH 세션에 이 프롬프트를 붙여 넣으세요:
 
 ```text
 dsh-better-sidebar 플러그인(DSH용 사이드바 워크벤치)을 설치해 줘:
@@ -79,7 +84,7 @@ dsh-better-sidebar 플러그인(DSH용 사이드바 워크벤치)을 설치해 �
 실패하면 먼저 https://github.com/omdsh-dev/DSH-better-sidebar README의 FAQ 표를 확인해.
 ```
 
-**업스트림 npm 설치 스크립트** — 업스트림 패키지를 설치하려면 이 저장소를 클론하고 `bash scripts/install.sh 0.28.2`를 실행하세요(macOS / Linux / Windows Git Bash; 네이티브 Windows는 `./scripts/install.ps1 -Version 0.28.2`). 설치와 번들 등록을 함께 처리합니다.
+**업스트림 npm 설치 스크립트** — 업스트림 패키지를 설치하려면 이 저장소를 클론하고 `bash scripts/install.sh 0.30.1`를 실행하세요(macOS / Linux / Windows Git Bash; 네이티브 Windows는 `./scripts/install.ps1 -Version 0.30.1`). 설치와 번들 등록을 함께 처리합니다.
 
 **업데이트**: 설치 명령을 다시 실행한 뒤 브라우저를 강력 새로 고침하면 됩니다.
 
@@ -101,6 +106,20 @@ dsh-better-sidebar 플러그인(DSH용 사이드바 워크벤치)을 설치해 �
 </details>
 
 ## 🆕 최근 업데이트
+
+**업스트림 v0.30.1 — 설정 아이콘 수정**
+
+- 설정의 사이드 카드 행에 아이콘이 두 개 표시되던 문제를 숙주의 공식 아이콘 등록 방식으로 해결합니다.
+
+**업스트림 v0.30.0 — DSH 0.2.2 지원과 한국어 유지**
+
+- Side Chat에서 이미지를 붙여 넣거나 선택할 수 있고, GenUI 연동을 지원합니다.
+- 인용을 클릭하면 원본 파일과 해당 행으로 이동합니다.
+- 저장하지 않은 편집 내용을 로컬에 백업하고 같은 파일을 다시 열 때 복원을 제안합니다.
+- Mermaid 렌더링과 큰 문서 스크롤 성능, 하위 Git 저장소 전환, 경로·터미널 표시 문제를 개선합니다.
+- 이 포크는 DSH의 한국어 설정 추종과 기존 번역 보완을 유지하며 새 문구도 한국어로 제공합니다.
+- 언어 사전을 숙주에도 등록해 플러그인을 다시 로드한 뒤에도 네이티브 탭 메뉴의 한국어 표시를 유지합니다.
+- DSH 0.2.1 사용자는 포크 v0.28.2를 유지해야 합니다.
 
 **업스트림 v0.28.2 — 큰 세션의 초기 경로 조회 수정**
 
@@ -241,7 +260,7 @@ export function apply(ctx: Context) {
 - HTML 미리보기는 **불투명 출처 샌드박스 iframe**에서 렌더링됩니다. 설정에서 기능별로 샌드박스를 끌 수 있습니다(기본값 꺼짐, 경고 표시)
 - Git 네트워크 작업은 패널의 **Push** / **Pull**(`git pull --ff-only`) 버튼뿐이며 누를 때만 실행됩니다. 백그라운드 fetch는 없습니다. 파일 트리는 **펼쳐진** 디렉터리만 감시합니다. Markdown 미리보기는 저장된 파일을 렌더링합니다
 - 읽기 전용 형식(스프레드시트 / PDF / 이미지 / Office)은 DSH 자체 문서 미리보기로 렌더링되며 호스트 버전을 따릅니다. 브라우저 보기는 desktop 프로필에만 있습니다
-- 저장하지 않은 초안은 탭 닫기 / 파일 삭제 / 새로 고침 전에 확인을 받습니다. 외부에서 수정된 뒤 저장하면 조용히 덮어쓰지 않고 거부합니다
+- 저장하지 않은 초안은 로컬에 백업하고 같은 파일을 다시 열 때 복원을 제안합니다. 확인 가능한 파일 전환·삭제·새로 고침 경로에는 기존 경고를 유지하며, 외부에서 수정된 파일을 저장할 때는 덮어쓰기를 거부합니다
 - 모바일(<768px)에는 하단 패널이 없으며, 해당 탭은 오른쪽 사이드바의 전체 폭 서랍에 합쳐집니다
 
 </details>
