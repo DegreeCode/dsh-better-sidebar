@@ -1,168 +1,40 @@
 # dsh-better-sidebar
 
-<div align="center">
-  <b style="font-size: 1.15em;">DSH용 듀얼 워크벤치: 네이티브 오른쪽 사이드바 + 자체 렌더링 하단 패널, 그리고 모든 플러그인에 열려 있는 <code>ctx.betterSidebar</code> 서비스</b><br /><br />
-  <a href="https://www.npmjs.com/package/dsh-better-sidebar"><img alt="npm version" src="https://img.shields.io/npm/v/dsh-better-sidebar" /></a>
-  <a href="https://www.npmjs.com/package/dsh-better-sidebar"><img alt="npm downloads" src="https://img.shields.io/npm/dm/dsh-better-sidebar" /></a>
-  <a href="https://github.com/DegreeCode/dsh-better-sidebar/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/DegreeCode/dsh-better-sidebar/actions/workflows/ci.yml/badge.svg" /></a>
-  <a href="https://github.com/omdsh-dev/DSH-better-sidebar/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/omdsh-dev/DSH-better-sidebar" /></a>
-  <a href="https://opensource.org/licenses/MIT"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg" /></a>
-  <a href="https://www.npmjs.com/package/@deepseek-ai/dsh?activeTab=versions"><img alt="Supported DSH versions: 0.2.2-rc.1+" src="https://img.shields.io/badge/DSH-0.2.2--rc.1%2B-4d6bfe" /></a>
-</div>
+[한국어](./README_KO.md) · [English](./README.md) · [中文](./README_ZH.md)
 
-<div align="center">
-  🌏 <a href="./README_ZH.md">中文</a> · <a href="./README.md">English</a> · <a href="./README_KO.md"><b>한국어</b></a>
-</div>
+[DegreeCode 한국어 포크](https://github.com/DegreeCode/dsh-better-sidebar)는 [업스트림 v0.35.1](https://github.com/omdsh-dev/DSH-better-sidebar/releases/tag/v0.35.1)의 변경 이력을 유지하며 한국어 UI와 플러그인 상세 설명을 제공합니다. 오른쪽 사이드바에서 파일과 Git, 작업을 관리하고 하단 패널에서 터미널을 사용할 수 있습니다.
 
-> [omdsh-dev/DSH-better-sidebar](https://github.com/omdsh-dev/DSH-better-sidebar)를 기반으로 한 **DegreeCode 포크**입니다. 원본 커밋 이력을 보존하고 한국어 번역 보완, DSH 자체 언어 추종, GitHub 릴리스 설치 파일을 유지합니다. 이 포크는 [Releases](https://github.com/DegreeCode/dsh-better-sidebar/releases/tag/v0.28.2)에서 설치하세요. npm의 `dsh-better-sidebar`는 업스트림이 배포합니다.
+## 설치와 업데이트
 
-<div align="center">
-  <video src="https://github.com/user-attachments/assets/23187822-047e-45cc-b480-fe997bd55b86" muted autoplay loop playsinline controls width="100%"></video>
-</div>
-
-## ✨ 기능
-
-| | |
-|---|---|
-| **🗂️ 파일 관리**<br/>지연 로딩 트리, git 상태 색상, 실시간 디렉터리 감시, 전역 검색, 드래그 앤 드롭 업로드, 다중 선택 일괄 작업, 두 출처를 합친 "다음으로 열기" 메뉴.<br/><img alt="File tree with git colors" src="./docs/screenshots/files-tree.png" /><br/><img alt="Context menu: Open with + Zip and download" src="./docs/screenshots/files-menu-openwith.png" /> | **🌿 Git**<br/>소스 제어(Merge / Staged / Changes 그룹, 생성 버튼이 있는 메시지 입력란, 브랜치 + 동기화 하단 바)와 이번 세션의 AI 변경 보기, 그리고 **읽기 전용 커밋 그래프**(레인, ref 배지, 브랜치 필터, 커밋 상세)를 한 탭에 담았습니다.<br/><img alt="Git: hierarchical tree" src="./docs/screenshots/changes-tree.png" /> |
-| **📝 편집 가능한 에디터 & 미리보기**<br/>편집 가능한 CodeMirror(기본 미리보기는 읽기 전용), Markdown + Mermaid + 떠 있는 개요, 샌드박스 HTML 미리보기, `.jsonl` 레코드 카드, 대용량 파일 페이지 미리보기, 크기 제한 없는 스트리밍 전송.<br/><img alt="Markdown + Mermaid preview" src="https://github.com/user-attachments/assets/fe0e5182-55bb-45cc-b98b-a2877c2bdd38" /> | **🧩 작업**<br/>실시간 서브 에이전트 토폴로지(워크플로 그래프 / 트리 모드) + 백그라운드 작업 목록: 종료 코드, 실시간 출력, 강제 종료.<br/><img alt="Tasks: subagent topology" src="https://github.com/user-attachments/assets/dcd8ed2f-59fa-405b-937b-2d250f5034dd" /> |
-| **💬 사이드 채팅 (베타)**<br/>Codex 스타일의 사이드 스레드: 상위 컨텍스트 전체를 이어받아 독립적으로 실행, 실시간 푸시, 보이고 취소 가능한 대기열, 스레드별 모델 선택, 최상위 세션으로 원클릭 승격.<br/><img alt="Side Chat" src="https://github.com/user-attachments/assets/3a338c36-f5de-4000-95f3-4b1cd04f60fc" /> | **🖥️ 하단 워크벤치**<br/>네이티브 오른쪽 사이드바와 공존하는 자체 렌더링 하단 패널: 드래그로 창 분할, 여러 터미널 탭, 세션별로 저장되는 레이아웃.<br/><img alt="Dual workbench" src="https://github.com/user-attachments/assets/dfdb875e-a1a8-4d4b-8340-353736b1708f" /> |
-
-**그 밖에**: 📂 `sidebar_open` 도구로 모델이 직접 사이드바를 열 수 있음 · ⚡ 시작 시 코어 약 325KB, 무거운 청크는 필요할 때 로드 · 🌏 i18n은 DSH 설정을 따름 · 📱 좁은 화면에서는 전체 폭 서랍으로 전환
-
-### 🌿 Git Graph (읽기 전용 커밋 그래프)
-
-Git 패널 상단에서 **Git Graph**로 전환하면 로컬 브랜치, 원격 추적 브랜치, HEAD에 걸친 커밋 노드와 분기·병합 선을 볼 수 있습니다. 브랜치 선택기는 히스토리만 필터링하며 **체크아웃이나 fetch는 절대 하지 않습니다**. 커밋은 한 줄로 표시되고(레인 선 + ref 배지 + 제목), 마우스를 올리면 작성자와 짧은 해시가, 선택하면 하단 창에 전체 메시지와 diff가 열립니다. 히스토리는 페이지 단위로 로드되고, 페이지를 넘기는 동안 ref가 바뀌면 새로 고침을 안내합니다. 읽기 범위에는 제한이 있습니다(페이지당 커밋 200개, 오프셋 10,000, 브랜치 1,000개). 브랜치가 너무 많으면 그래프 대신 커밋 목록으로 전환합니다. 경량 태그와 주석 태그도 커밋과 상세 보기에 표시되며, 태그 변경 시 페이지를 새로 고칩니다. 태그 표시는 ref 이름순 최대 5,000개와 출력 8 MiB 범위로 제한되고, 초과분은 생략됩니다. 히스토리를 바꾸는 작업은 제공하지 않습니다.
-
-### 🧭 dsh-context 진단 (선택)
-
-`dsh-context` 플러그인이 설치되어 있으면 세 곳에서 해당 대화의 **Context** 보기로 바로 이동할 수 있습니다: 작업 페이지의 에이전트 노드 상세 카드, 백그라운드 작업 출력 창(행을 감시하던 세션이 아니라 작업의 실제 소유 세션), 세션 헤더. 이 진입점은 dsh-context의 `Context` 페이지가 실제로 등록되어 있을 때**만 나타납니다**. 해당 페이지가 없거나 숨겨진 배포에서는 아무 컨트롤도 보이지 않으며, 이동 중에는 모든 진입점이 비활성화됩니다. 이동에 실패하면 화면 하단에 닫을 수 있는 알림으로 한 번만 알리며, 유휴 상태에서는 아무것도 폴링하지 않습니다.
-
-## 🚀 설치
-
-현재 소스에는 업스트림 **v0.30.1**이 반영되어 있으며 **DSH 0.2.2-rc.1 이상**이 필요합니다. 이 포크를 로컬에서 빌드한 뒤 설치하세요.
+**DeepSeek Harness 0.3.0-rc.1 이상, 0.4.0 미만**에서 사용하세요. 기존 프로필에 업스트림 패키지가 있으면 같은 패키지 이름으로 교체됩니다. npm의 `dsh-better-sidebar`는 업스트림 배포본입니다. 한국어 포크는 [GitHub 릴리스](https://github.com/DegreeCode/dsh-better-sidebar/releases/tag/v0.35.1)에서 설치하세요.
 
 ```sh
-git switch dev
-pnpm install --frozen-lockfile
-pnpm build
-pnpm pack
-dsh plugin --profile web add ./dsh-better-sidebar-0.30.1.tgz
+dsh plugin --profile web add https://github.com/DegreeCode/dsh-locale-ko/releases/download/v1.2.0/dsh-language-pack-ko-1.2.0.tgz
+dsh plugin --profile web add https://github.com/DegreeCode/dsh-better-sidebar/releases/download/v0.35.1/dsh-better-sidebar-0.35.1.tgz
 ```
 
-설치 후 브라우저를 **강력 새로 고침**(Cmd/Ctrl+Shift+R)하세요. `web`은 사용하는 프로필 이름으로 바꾸세요. 생성된 패키지에는 빌드된 `lib/`가 포함되므로 Git 직접 설치 시 발생하는 `ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED`를 피할 수 있습니다.
+1. `web`을 사용하는 프로필 이름으로 바꾸세요. [한국어 언어 팩](https://github.com/DegreeCode/dsh-locale-ko)이 이미 최신이면 두 번째 명령만 실행하세요.
+2. 설치 후 브라우저를 강력 새로고침하세요(`Ctrl/Cmd + Shift + R`). 앱에서 재시작 안내가 나오면 DSH를 다시 시작하세요.
+3. **설정 → 일반 → 언어 → 한국어**를 선택하세요. 사이드바는 DSH 언어를 따릅니다. **설정 → 사이드 카드**에서 시작 페이지, 탭, 단서 출처와 모양을 설정할 수 있습니다.
 
-> **플러그인과 DSH의 지원 버전을 맞춰야 합니다.** DSH **0.2.1** 사용자는 [기존 포크 v0.28.2 릴리스](https://github.com/DegreeCode/dsh-better-sidebar/releases/tag/v0.28.2)를 유지하세요. 이 포크의 v0.30.1 릴리스 파일은 아직 발행하지 않았으므로 DSH **0.2.2**에서는 위의 로컬 빌드로 설치하세요. npm 패키지는 업스트림이 배포하며 이 포크의 한국어 보완을 포함하지 않습니다.
+DSH 0.2.1-rc.1~rc.5에서는 [기존 한국어 포크 v0.28.2](https://github.com/DegreeCode/dsh-better-sidebar/releases/tag/v0.28.2)를 사용하세요. 다른 구버전은 [업스트림 버전 대응표](./README.md#-installation)를 확인하세요.
 
-<details>
-<summary><b>DSH 버전에 맞는 플러그인 버전 고르기</b></summary>
+## 주요 기능
 
-| 사용 중인 DSH 버전 | 설치 명령 |
-| --- | --- |
-| **0.2.2-rc.1+** | `dsh plugin --profile web add ./dsh-better-sidebar-0.30.1.tgz` (위에서 빌드한 파일) |
-| **0.2.1-rc.1 ~ 0.2.1-rc.5** | `dsh plugin --profile web add https://github.com/DegreeCode/dsh-better-sidebar/releases/download/v0.28.2/dsh-better-sidebar-0.28.2.tgz` |
-| **0.2.1-alpha.5** | `dsh plugin --profile web add dsh-better-sidebar@0.28.0-alpha.0` |
-| **0.2.0-rc.2** | `dsh plugin --profile web add dsh-better-sidebar@0.26.1` |
-| **0.2.0-rc.1** | `dsh plugin --profile web add dsh-better-sidebar@0.24.1` |
-| **0.1.7-rc.1 ~ 0.1.7 정식** | `dsh plugin --profile web add dsh-better-sidebar@0.22.1` |
-| 0.1.7-alpha.x | 호환되는 릴리스 없음 — 먼저 DSH를 rc.1로 업그레이드하세요 |
-| 0.1.6 이하 (0.1.5 계열 포함) | `dsh plugin --profile web add dsh-better-sidebar@0.19.1` |
+![오른쪽 사이드바와 작업 그래프](./docs/screenshots/v034/hero-overview.png)
 
-이전 릴리스는 항상 **정확한 버전**으로 고정하세요(`latest`는 새 정식 버전마다 앞으로 이동합니다). `web`은 사용하는 프로필 이름으로 바꾸세요.
+- **파일과 편집기**에서 파일 트리를 펼쳐 파일을 열고, Markdown과 Mermaid를 미리 보고, 여러 파일을 ZIP으로 내려받습니다. 선택 영역 메뉴로 번역하거나 다시 쓸 수 있습니다.
+- **Git**에서 파일을 스테이징하고 커밋 메시지를 작성합니다. 커밋 그래프에서 브랜치와 변경 내역을 확인할 수 있습니다.
+- **단서**에서 로컬 파일, Feishu, GitHub 자료를 묶고 `@`로 초안에 삽입합니다. `.cluepack`을 내보내 다른 세션이나 기기에서 쓸 수 있습니다.
+- **작업과 타임라인**에서 서브에이전트와 백그라운드 작업을 확인합니다. 공식 타임라인 플러그인을 켜면 작업 계획, 진행률과 토론도 볼 수 있습니다.
+- **사이드 채팅**에서 공식 플러그인을 이용해 현재 대화에서 별도의 대화를 시작합니다. 필요한 문답을 기본 대화로 가져올 수 있습니다.
+- **하단 패널**에 여러 터미널 탭을 열어 두고 화면을 분할합니다. 열린 탭과 편집 중인 초안은 대화별로 구분됩니다.
 
-</details>
+[플러그인 상세 설명](./detail/DETAIL.ko.md) · [전체 변경 기록](./CHANGELOG_EN.md) · [플러그인 연동 가이드](./docs/external-plugin-guide.md)
 
-<details>
-<summary><b>다른 설치 방법</b></summary>
+## 한국어 지원
 
-**DSH 0.2.1에 기존 포크 릴리스 설치하기** — DSH 세션에 이 프롬프트를 붙여 넣으세요:
-
-```text
-dsh-better-sidebar 플러그인(DSH용 사이드바 워크벤치)을 설치해 줘:
-1. DSH가 0.2.1-rc.1 이상인지 확인한 다음 dsh plugin --profile web add https://github.com/DegreeCode/dsh-better-sidebar/releases/download/v0.28.2/dsh-better-sidebar-0.28.2.tgz 을 실행해
-2. 끝나면 브라우저를 강력 새로 고침(Cmd/Ctrl+Shift+R)하라고 알려 줘
-실패하면 먼저 https://github.com/omdsh-dev/DSH-better-sidebar README의 FAQ 표를 확인해.
-```
-
-**업스트림 npm 설치 스크립트** — 업스트림 패키지를 설치하려면 이 저장소를 클론하고 `bash scripts/install.sh 0.30.1`를 실행하세요(macOS / Linux / Windows Git Bash; 네이티브 Windows는 `./scripts/install.ps1 -Version 0.30.1`). 설치와 번들 등록을 함께 처리합니다.
-
-**업데이트**: 설치 명령을 다시 실행한 뒤 브라우저를 강력 새로 고침하면 됩니다.
-
-</details>
-
-<details>
-<summary><b>FAQ</b></summary>
-
-| 증상 | 원인 & 해결 |
-|---|---|
-| `Ignored build scripts` 오류 | pnpm 11이 전이 의존성의 빌드 스크립트를 차단했습니다. 프로필 디렉터리(`~/.dsh/profiles/web`)에서 `pnpm approve-builds`를 실행하세요 — 이 플러그인 자체에는 빌드 스크립트가 있는 의존성이 없습니다. |
-| `minimum release age` / 24시간 미만 버전 | 릴리스된 지 24시간이 안 됐습니다. 24시간 기다리거나 다시 실행하세요(pnpm이 `minimumReleaseAgeExclude`를 자동으로 추가합니다). |
-| "Profile directory not found" | `dsh web`을 한 번 실행해 `~/.dsh/profiles/web`을 초기화하세요. |
-| 페이지에 **사이드바가 두 개** | 중복 마운트입니다. `~/.dsh/profiles/web/cordis.patch.yml`에서 예전 수동 마운트 줄(`- insert: ... better-sidebar ...`)을 지우세요. 이 패키지를 다른 id로 마운트하는 묶음 패키지는 자동으로 양보하므로 조치할 필요가 없습니다. |
-| 업그레이드 후 설정값이 사라짐 | DSH 0.1.7부터 환경설정은 프로필 안의 이 플러그인 마운트 행(기본 항목 id `better-sidebar`)에 저장됩니다. 플러그인은 첫 시작 시 예전 `settings.yaml` 값을 한 번 옮겨 오며, 더 새로운 값은 절대 덮어쓰지 않습니다. |
-| 터미널을 사용할 수 없음 | 터미널은 **DSH 자체**가 제공합니다(이 플러그인에는 PTY가 없습니다) — DSH 문서를 참고하세요. 하단 터미널에 "host provides no terminal capability"가 보이면 이 배포에 터미널 컨트롤러가 마운트되지 않은 것입니다. |
-| `dsh: command not found` | 먼저 DSH를 설치하거나, `npx -y --package @deepseek-ai/dsh@0.2.1-rc.1 dsh plugin --profile web add https://github.com/DegreeCode/dsh-better-sidebar/releases/download/v0.28.2/dsh-better-sidebar-0.28.2.tgz`를 사용하세요. |
-
-</details>
-
-## 🆕 최근 업데이트
-
-**업스트림 v0.30.1 — 설정 아이콘 수정**
-
-- 설정의 사이드 카드 행에 아이콘이 두 개 표시되던 문제를 숙주의 공식 아이콘 등록 방식으로 해결합니다.
-
-**업스트림 v0.30.0 — DSH 0.2.2 지원과 한국어 유지**
-
-- Side Chat에서 이미지를 붙여 넣거나 선택할 수 있고, GenUI 연동을 지원합니다.
-- 인용을 클릭하면 원본 파일과 해당 행으로 이동합니다.
-- 저장하지 않은 편집 내용을 로컬에 백업하고 같은 파일을 다시 열 때 복원을 제안합니다.
-- Mermaid 렌더링과 큰 문서 스크롤 성능, 하위 Git 저장소 전환, 경로·터미널 표시 문제를 개선합니다.
-- 이 포크는 DSH의 한국어 설정 추종과 기존 번역 보완을 유지하며 새 문구도 한국어로 제공합니다.
-- 언어 사전을 숙주에도 등록해 플러그인을 다시 로드한 뒤에도 네이티브 탭 메뉴의 한국어 표시를 유지합니다.
-- DSH 0.2.1 사용자는 포크 v0.28.2를 유지해야 합니다.
-
-**업스트림 v0.28.2 — 큰 세션의 초기 경로 조회 수정**
-
-- 아직 로드되지 않은 세션의 작업 경로를 구할 때 대화 로그 전체 대신 저장된 헤더만 읽고, 같은 세션의 동시 요청을 공유합니다
-- v0.28.1의 중복 방지는 API 요청에만 적용됐지만, 이번 수정은 파일 감시·파일/HTML 리소스 요청이 로그를 반복 해독하던 경로도 해결합니다
-- 세션이 로드되기 전에는 최초 프로젝트 경로를 사용하고, 로드된 뒤 다음 5초 폴링에서 현재 작업 디렉터리와 연결 worktree를 다시 따라갑니다
-
-**업스트림 v0.28.1 — 사용성과 안정성 개선**
-
-- 백그라운드 세션 탭에도 파일 이름 변경·삭제를 반영하고, worktree 상대 링크의 기준을 통일해 잘못된 파일 열기·저장을 방지합니다
-- 파일 내용은 같고 수정 시각만 바뀐 경우의 저장 충돌을 해결하고, 탭 이동 후 스크롤 위치를 유지합니다. 선택 영역은 기존 칩을 보존하는 참조 칩으로 대화에 추가됩니다
-- 커밋 그래프에 태그를 표시하고, 브랜치가 1,000개를 넘으면 커밋 목록을 제공합니다. 과도한 Git 출력으로 호스트가 종료되는 문제도 방지합니다
-- 사이드 채팅에서 로컬 이미지·전달 파일을 표시하고, 모델 변경 시 요약 이전 기록 처리를 수정하며, 탭을 닫으면 세션을 보관합니다
-- 오른쪽 패널을 열어도 하단 패널 버튼을 유지하며, 숨겨진 파일 트리 요청과 반복 렌더링을 줄입니다. 작업 그래프의 자동 접기 설정도 추가됐습니다
-- 이 포크의 한국어 번역·DSH 언어 추종, GitHub 릴리스 tarball 첨부, 불필요 코드와 `rxjs` 제거를 유지합니다
-
-**v0.28.0 — DSH 0.2.1-rc.1+용 정식 플러그인 릴리스**
-
-- DSH peer 하한 13개를 모두 `^0.2.1-rc.1`로 올림. alpha.0의 기능을 런타임 변경 없이 유지
-- 업스트림 alpha.5 → rc.1 전체 트리 차이는 355개 파일이며 모두 `package.json`, 소스 변경 없음
-- DSH의 `latest`가 아직 0.2.0-rc.2인 상태에서도 v0.28.0이 이 플러그인의 npm `latest`를 대체함. 이전 호스트는 위 표의 버전으로 고정해야 함
-- RC 검증은 진행 중이며 [RC 적응 기록](./docs/plans/2026-10-17-dsh-0.2.1-rc.1-adaptation.md)을 참고하세요. 이전 alpha 테스트 수치는 RC 검증 근거가 아닙니다
-
-**v0.28.0-alpha.0 (프리릴리스)**
-
-- DSH **0.2.1-alpha.5+** 대응: HTTP/WS에 네이티브 Connection 승인을 사용하고, 폐기된 invariant companion과 의존성을 제거
-- 파일, Git, 터미널, 새로 만든 사이드 채팅이 세션의 현재 작업 디렉터리를 따라감
-- 커밋 그래프가 Git 패널의 남은 높이를 채우고 diff 미리보기와 창 크기에 맞춰 조정됨
-- 에이전트 상세, 백그라운드 작업 출력 창, 세션 헤더의 선택적 dsh-context 진단 바로가기는 Context 항목이 있을 때만 나타남
-- **DSH 0.2.0-rc.2 사용자는 npm에 게시된 v0.26.1을 유지하세요**. v0.27.0은 게시되지 않았습니다. `latest`가 아니라 위의 명시적 alpha 버전을 사용하세요
-- 검증 기록: [DSH alpha.5 적응 기록](./docs/plans/2026-10-16-dsh-0.2.1-alpha.5-adaptation.md) (최신 dev 통합 이전이며 최종 릴리스 테스트 수치가 아님)
-
-**v0.27.0** - 전체 릴리스 기록은 [Releases](https://github.com/omdsh-dev/DSH-better-sidebar/releases) · [CHANGELOG](./CHANGELOG_EN.md)
-
-- **Git 페이지 재구성**: 소스 제어 그룹, 브랜치 필터가 있는 읽기 전용 커밋 그래프, 공유 커밋 상세 / 내용 / Diff 창
-- **정확한 변경 추적**: staged/unstaged 개수 분리, 중첩 저장소 탐지, 세션 기준 경로, PTC 파일 작업, 롱 폴링
-- **선택 위치 유지**: 선택한 파일이 밀려나고 불필요한 테두리가 그려지던 통합 회귀를 수정하고 실제 호스트 레이아웃 테스트를 추가
-- **사이드 채팅**: 새 하위 세션이 상위 로그 전체를 복사하는 대신 가장 최근의 요약 압축본에서 시작
-
-**v0.26.1** — 전체 릴리스 기록은 [Releases](https://github.com/omdsh-dev/DSH-better-sidebar/releases) · [CHANGELOG](./CHANGELOG_EN.md)
-
-- ⚡ **"0.24에서는 괜찮다가 느려졌다"의 원인이던 상시 비용을 수정** (커뮤니티 제보: 사이드바를 오래 열어 두면 버벅이고, 턴이 쌓이면 DSH가 느려지며, 재시작하면 한동안 괜찮아짐. 아티팩트 단위 A/B로 v0.25.0이 경계임을 확인): 500 ms 타이머 두 개 모두 가시성에 따라 동작(호스트 오른쪽 패널 상태는 모듈 수준 공유 폴러 하나, 빈 세션 대체 화면은 실제로 렌더링될 때만 실행), 탭마다 돌던 5 s 세션 루트 폴링은 **세션당 하나, 보일 때만**으로 변경, 파일 트리 감시와 사이드 채팅 푸시는 숨겨지면 정지, `keepMounted`의 의미는 유지하되 모든 캐시/레지스트리에 상한을 둠, 호스트 cwd 해석기에 진행 중 요청 중복 제거와 3 s → 15 s TTL 추가
-- 📊 실제 마운트 레인에서 측정(방문한 탭 4개, 15 s 유휴 구간): 활성 500 ms 타이머 **3 → 1**, 활성 5 s 타이머 **5 → 0**, `session.cwd` 요청 **15 → 0**, 히트 테스트 **1,620 → 0**, 강제 레이아웃 **5,190 → 30**
+이 버전은 사이드바의 1,267개 문구를 번역합니다. 한국어를 선택하면 지연 로딩된 사전을 사이드바와 DSH 언어 서비스에 함께 등록합니다. 플러그인을 다시 불러올 때도 호스트가 표시하는 탭과 설정 이름이 한국어로 갱신됩니다.
 
 ## 🔌 플러그인 생태계
 
@@ -275,9 +147,7 @@ make check        # 통합 게이트 (CI와 동일)
 make mount        # 실제 마운트 스모크: build + pack → pnpm test:mount
 ```
 
-**아키텍처**: host/client 두 부분으로 된 단일 npm 패키지 — host(`src/index.ts`): `/sidebar/api/*` JSON API, 미디어 / HTML 미리보기 / 업로드 라우트와 WebSocket 두 개. client(`src/client/index.tsx`): 네이티브 오른쪽 사이드바 탭 + 하단 워크벤치. 상태는 세션별로 localStorage에 저장됩니다. 저장소 규칙: [`AGENTS.md`](./AGENTS.md).
-
-Windows / Linux / macOS 지원(macOS는 매일 검증, 나머지는 단위 테스트와 Windows CI로 확인). 네이티브 의존성이 없어 빌드에는 Node ≥ 20 + pnpm ≥ 10만 필요합니다.
+호스트와 클라이언트 코드는 각각 `src/host/`와 `src/client/`에 있고 공통 코드는 `src/shared/`에 있습니다. 한국어 사전은 `src/client/locales/ko.ts`입니다. 변경 후 `pnpm pack`으로 설치용 압축 파일을 만드세요.
 
 </details>
 
