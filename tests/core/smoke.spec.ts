@@ -301,13 +301,21 @@ describe('host plugin smoke', () => {
   })
 
   it('enriches the log (full hash + refs) and renders commit diffs', async () => {
-    const cwd = process.cwd()
-    const log = await git.log(cwd)
-    const first = log[0]!
-    expect(first.hashFull).toMatch(/^[0-9a-f]{40}$/)
-    expect(typeof first.refs).toBe('string')
-    const patch = await git.commitDiff(cwd, first.hashFull)
-    expect(patch).toContain('diff --git')
+    // The checkout's HEAD can be an empty merge or exceed the 8 MiB
+    // preview limit. Exercise a known commit with a dirty worktree instead.
+    const cwd = makeNestedScratchRepo()
+    try {
+      const [first] = await git.log(cwd)
+      expect(first!.hashFull).toMatch(/^[0-9a-f]{40}$/)
+      expect(first!.hashFull).toBe(gitRun(cwd, ['rev-parse', 'HEAD']).trim())
+      expect(first!.refs).toContain('main')
+      const patch = await git.commitDiff(cwd, first!.hashFull)
+      expect(patch).toContain('diff --git a/README.md b/README.md')
+      expect(patch).toContain('+root-v1')
+      expect(patch).not.toContain('root-DIRTY')
+    } finally {
+      removeTree(cwd)
+    }
   })
 
   it('pages the log lazily with skip/count', async () => {
