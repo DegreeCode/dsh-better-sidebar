@@ -43,7 +43,7 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: pnpm
 
       - name: Tag matches package.json version
@@ -84,7 +84,10 @@ jobs:
         run: |
           pnpm pack
           file="dsh-better-sidebar-$(node -p "require('./package.json').version").tgz"
-          tar -tzf "$file" | grep -qx 'package/lib/client-registry.js' || { echo "::error::$file is missing lib/"; exit 1; }
+          tar -tzf "$file" > "$RUNNER_TEMP/contents.txt"
+          for path in lib/index.js lib/client.js lib/client-locale.js locale/ko.json detail/DETAIL.ko.md README_KO.md; do
+            grep -Fxq "package/$path" "$RUNNER_TEMP/contents.txt" || { echo "::error::$file is missing $path"; exit 1; }
+          done
           echo "file=$file" >> "$GITHUB_OUTPUT"
 
       - name: Create GitHub release
